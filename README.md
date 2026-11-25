@@ -51,7 +51,7 @@
 # 7. Instalação e execução [IMPORTANTE PARA A ATIVIDADE 02]
 ## 7.1. Clone o repositório
     git clone https://github.com/Thauan-Lima/PSAON.git
-    cd projeto_tasks
+    cd PSAON
     
 ## 7.2. Crie o ambiente virtual
 O ambiente virtual isola as dependências do projeto do resto do sistema:
