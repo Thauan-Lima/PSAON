@@ -16,6 +16,24 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-light">
+    <form method="POST" action="{% url 'cadastro' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="{{form.nome.id_for_label}}" class="form-label fw-semibold">
+                {{form.nome.label}}
+            </label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+                {{form.nome}}
+            </div>
+            {% for error in for.nome.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+    </form>
+
 
     <div class="container">
         <div class="row justify-content-center align-items-center min-vh-100">
