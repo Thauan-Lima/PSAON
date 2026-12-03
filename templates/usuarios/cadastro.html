@@ -28,7 +28,7 @@
                 </span>
                 {{form.nome}}
             </div>
-            {% for error in for.nome.errors %}
+            {% for error in form.nome.errors %}
                 <div class="text-danger small mt-1">{{ error }}</div>
             {% endfor %}
         </div>
