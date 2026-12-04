@@ -23,22 +23,17 @@ def dashboard(request):
 
 
 @login_required
-def listar_avaliacoes(request):
-    if request.user.is_staff:
-        avaliacoes = Avaliacao.objects.filter(professor=request.user)
-    else:
-        avaliacoes = Avaliacao.objects.all()
+def listar_tarefa(request):
+    # Qualquer usuário autenticado pode visualizar as avaliações.
+    avaliacoes = Avaliacao.objects.all()
 
-    return render(request, "tarefas/listar_avaliacoes.html", {
+    return render(request, "tarefas/listar_tarefa.html", {
         "avaliacoes": avaliacoes,
     })
 
 
 @login_required
 def criar_avaliacao(request):
-    if not request.user.is_staff:
-        return render(request, "403.html", status=403)
-
     form = AvaliacaoForm(request.POST or None)
 
     if request.method == "POST" and form.is_valid():
@@ -51,7 +46,7 @@ def criar_avaliacao(request):
             pk=avaliacao.pk,
         )
 
-    return render(request, "tarefas/form_avaliacao.html", {
+    return render(request, "tarefas/criar_tarefa.html", {
         "form": form,
     })
 
@@ -101,7 +96,7 @@ def editar_avaliacao(request, pk):
             pk=avaliacao.pk,
         )
 
-    return render(request, "tarefas/form_avaliacao.html", {
+    return render(request, "tarefas/criar_tarefa.html", {
         "form": form,
         "avaliacao": avaliacao,
     })
@@ -158,6 +153,7 @@ def editar_questao(request, tarefa_pk, pk):
         pk=pk,
         avaliacao=avaliacao,
     )
+
     form = QuestaoForm(
         request.POST or None,
         instance=questao,
@@ -191,6 +187,7 @@ def excluir_questao(request, tarefa_pk, pk):
         pk=pk,
         avaliacao=avaliacao,
     )
+
     questao.delete()
 
     return redirect(
@@ -202,6 +199,7 @@ def excluir_questao(request, tarefa_pk, pk):
 @login_required
 def responder_questao(request, tarefa_pk, questao_pk):
     avaliacao = get_object_or_404(Avaliacao, pk=tarefa_pk)
+
     questao = get_object_or_404(
         Questao,
         pk=questao_pk,

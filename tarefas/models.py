@@ -6,13 +6,25 @@ from django.utils import timezone
 class Avaliacao(models.Model):
     titulo = models.CharField(max_length=200)
     descricao = models.TextField(blank=True)
+
     professor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='avaliacoes_criadas',
     )
-    inicio = models.DateTimeField()
-    fim = models.DateTimeField()
+
+    inicio = models.DateTimeField(
+        blank=True,
+        null=True,
+        verbose_name='Data de início',
+    )
+
+    fim = models.DateTimeField(
+        blank=True,
+        null=True,
+        verbose_name='Data de encerramento',
+    )
+
     criada_em = models.DateTimeField(auto_now_add=True)
     atualizada_em = models.DateTimeField(auto_now=True)
 
@@ -25,7 +37,16 @@ class Avaliacao(models.Model):
     @property
     def esta_aberta(self):
         agora = timezone.now()
-        return self.inicio <= agora <= self.fim
+
+        inicio_valido = (
+            self.inicio is None or self.inicio <= agora
+        )
+
+        fim_valido = (
+            self.fim is None or self.fim >= agora
+        )
+
+        return inicio_valido and fim_valido
 
 
 class Questao(models.Model):
