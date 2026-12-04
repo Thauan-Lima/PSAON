@@ -4,156 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - PSAON</title>
+    <title>Cadastro - PSAON</title>
 
-    <!-- Bootstrap CSS via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons via CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-
-    <!-- CSS local -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body class="bg-light">
-    <form method="POST" action="{% url 'cadastro' %}">
-        {% csrf_token %}
-        <div class="mb-3">
-            <label for="{{form.nome.id_for_label}}" class="form-label fw-semibold">
-                {{form.nome.label}}
-            </label>
-            <div class="input-group">
-                <span class="input-group-text">
-                    <i class="bi bi-person-fill"></i>
-                </span>
-                {{form.nome}}
-            </div>
-            {% for error in form.nome.errors %}
-                <div class="text-danger small mt-1">{{ error }}</div>
-            {% endfor %}
-        </div>
-    </form>
-
-
     <div class="container">
         <div class="row justify-content-center align-items-center min-vh-100">
             <div class="col-md-5 col-lg-4">
-
-                <!-- Card de Login -->
                 <div class="card shadow-sm border-0">
-                    <div class=" p-4 p-md-5">
-
-                        <!-- Logo e Titulo -->
+                    <div class="p-4 p-md-5">
                         <div class="text-center mb-4">
-                            
                             <h3 class="fw-bold text-info mb-0">AVALIAÇÕES ONLINE</h3>
-                            <p class="text-muted small">Entre com suas credenciais</p>
+                            <p class="text-muted small">Crie sua conta</p>
                         </div>
 
-                        <!-- Mensagens do Django -->
                         {% if messages %}
                             {% for message in messages %}
-                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                                     role="alert">
                                     {{ message }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert"
+                                            aria-label="Fechar"></button>
                                 </div>
                             {% endfor %}
                         {% endif %}
 
-                        <!-- Formulario de Login -->
-                        <form method="POST" action="{% url 'login' %}">
+                        {% if form.non_field_errors %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="post" action="{% url 'cadastro' %}">
                             {% csrf_token %}
 
-                            <!-- Usuario -->
                             <div class="mb-3">
-                                <label for="username" class="form-label fw-semibold">
-                                    <i class="bi-person"> Usuário</i>
+                                <label for="{{ form.nome.id_for_label }}"
+                                       class="form-label fw-semibold">
+                                    <i class="bi bi-person-fill"></i> {{ form.nome.label }}
                                 </label>
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i class="bi bi-person-fill"></i>
-                                    </span>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="username"
-                                        name="username"
-                                        placeholder="Digite seu usuario"
-                                        required
-                                        autofocus
-                                    >
-                                </div>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="{{ form.nome.id_for_label }}"
+                                    name="nome"
+                                    value="{{ form.nome.value|default:'' }}"
+                                    maxlength="64"
+                                    placeholder="Digite seu nome"
+                                    required
+                                    autofocus
+                                >
+                                {% for error in form.nome.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
                             </div>
 
-                            <!-- Senha -->
                             <div class="mb-3">
-                                <label for="password" class="form-label fw-semibold">
-                                    <i class="bi bi-lock"></i> Senha
+                                <label for="{{ form.email.id_for_label }}"
+                                       class="form-label fw-semibold">
+                                    <i class="bi bi-envelope-fill"></i> {{ form.email.label }}
                                 </label>
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i class="bi bi-lock-fill"></i>
-                                    </span>
-                                    <input
-                                        type="password"
-                                        class="form-control"
-                                        id="password"
-                                        name="password"
-                                        placeholder="Digite sua senha"
-                                        required
-                                    >
-                                    <button class="btn btn-outline-secondary" type="button" id="btnVerSenha">
-                                        <i class="bi bi-eye" id="iconeOlho"></i>
-                                    </button>
-                                </div>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="{{ form.email.id_for_label }}"
+                                    name="email"
+                                    value="{{ form.email.value|default:'' }}"
+                                    maxlength="150"
+                                    placeholder="Digite seu e-mail"
+                                    required
+                                >
+                                {% for error in form.email.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
                             </div>
 
-                            <!-- Botao Concluido -->
+                            <div class="mb-3">
+                                <label for="{{ form.senha.id_for_label }}"
+                                       class="form-label fw-semibold">
+                                    <i class="bi bi-lock-fill"></i> {{ form.senha.label }}
+                                </label>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="{{ form.senha.id_for_label }}"
+                                    name="senha"
+                                    placeholder="Digite sua senha"
+                                    required
+                                >
+                                {% for error in form.senha.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.confirmar_senha.id_for_label }}"
+                                       class="form-label fw-semibold">
+                                    <i class="bi bi-lock-fill"></i>
+                                    {{ form.confirmar_senha.label }}
+                                </label>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="{{ form.confirmar_senha.id_for_label }}"
+                                    name="confirmar_senha"
+                                    placeholder="Confirme sua senha"
+                                    required
+                                >
+                                {% for error in form.confirmar_senha.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-danger">
-                                    <i class="bi bi-box-arrow-in-right"></i> Concluído
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-person-plus-fill"></i> Criar conta
                                 </button>
                             </div>
                         </form>
 
-                        <!-- Divisor -->
                         <hr class="my-4">
 
+                        <div class="text-center">
+                            <p class="text-muted small mb-0">
+                                Já tem uma conta?
+                                <a href="{% url 'login' %}"
+                                   class="text-decoration-none fw-bold">
+                                    Entrar
+                                </a>
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Rodape -->
                 <p class="text-center text-muted small mt-3">
                     PSAON - Plataforma Segura de Avaliações Online
                 </p>
-
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- JavaScript local -->
     <script src="{% static 'js/script.js' %}"></script>
-
-    <!-- Mostrar/Ocultar senha -->
-    <script>
-        document.getElementById('btnVerSenha').addEventListener('click', function () {
-            const input = document.getElementById('password');
-            const icone = document.getElementById('iconeOlho');
-
-            if (input.type === 'password') {
-                input.type = 'text';
-                icone.classList.remove('bi-eye');
-                icone.classList.add('bi-eye-slash');
-            } else {
-                input.type = 'password';
-                icone.classList.remove('bi-eye-slash');
-                icone.classList.add('bi-eye');
-            }
-        });
-    </script>
-
 </body>
 </html>
