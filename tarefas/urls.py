@@ -9,48 +9,48 @@ urlpatterns = [
     path("", views.dashboard, name="dashboard"),
 
     path(
-        "avaliacoes/",
+        "tarefas/",
         views.listar_avaliacoes,
-        name="listar_avaliacoes",
+        name="listar_tarefas",
     ),
     path(
-        "avaliacoes/criar/",
+        "tarefas/criar/",
         views.criar_avaliacao,
-        name="criar_avaliacao",
+        name="criar_tarefa",
     ),
     path(
-        "avaliacoes/<int:pk>/",
+        "tarefas/<int:pk>/",
         views.detalhar_avaliacao,
-        name="detalhar_avaliacao",
+        name="detalhar_tarefa",
     ),
     path(
-        "avaliacoes/<int:pk>/editar/",
+        "tarefas/<int:pk>/editar/",
         views.editar_avaliacao,
-        name="editar_avaliacao",
+        name="editar_tarefa",
     ),
     path(
-        "avaliacoes/<int:pk>/excluir/",
+        "tarefas/<int:pk>/excluir/",
         views.excluir_avaliacao,
-        name="excluir_avaliacao",
+        name="excluir_tarefa",
     ),
 
     path(
-        "avaliacoes/<int:avaliacao_pk>/questoes/criar/",
+        "tarefas/<int:tarefa_pk>/questoes/criar/",
         views.criar_questao,
         name="criar_questao",
     ),
     path(
-        "avaliacoes/<int:avaliacao_pk>/questoes/<int:pk>/editar/",
+        "tarefas/<int:tarefa_pk>/questoes/<int:pk>/editar/",
         views.editar_questao,
         name="editar_questao",
     ),
     path(
-        "avaliacoes/<int:avaliacao_pk>/questoes/<int:pk>/excluir/",
+        "tarefas/<int:tarefa_pk>/questoes/<int:pk>/excluir/",
         views.excluir_questao,
         name="excluir_questao",
     ),
     path(
-        "avaliacoes/<int:avaliacao_pk>/questoes/<int:questao_pk>/responder/",
+        "tarefas/<int:tarefa_pk>/questoes/<int:questao_pk>/responder/",
         views.responder_questao,
         name="responder_questao",
     ),
