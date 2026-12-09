@@ -33,7 +33,7 @@ def listar_tarefa(request):
 
 
 @login_required
-def criar_avaliacao(request):
+def criar_tarefa(request):
     form = AvaliacaoForm(request.POST or None)
 
     if request.method == "POST" and form.is_valid():
@@ -42,7 +42,7 @@ def criar_avaliacao(request):
         avaliacao.save()
 
         return redirect(
-            "tarefas:detalhar_tarefa",
+            "tarefas:detalhar_avaliacao",
             pk=avaliacao.pk,
         )
 
@@ -92,7 +92,7 @@ def editar_avaliacao(request, pk):
         form.save()
 
         return redirect(
-            "tarefas:detalhar_tarefa",
+            "tarefas:detalhar_avaliacao",
             pk=avaliacao.pk,
         )
 
@@ -163,7 +163,7 @@ def editar_questao(request, tarefa_pk, pk):
         form.save()
 
         return redirect(
-            "tarefas:detalhar_tarefa",
+            "tarefas:detalhar_avaliacao",
             pk=avaliacao.pk,
         )
 
@@ -191,7 +191,7 @@ def excluir_questao(request, tarefa_pk, pk):
     questao.delete()
 
     return redirect(
-        "tarefas:detalhar_tarefa",
+        "tarefas:detalhar_avaliacao",
         pk=avaliacao.pk,
     )
 
@@ -230,7 +230,7 @@ def responder_questao(request, tarefa_pk, questao_pk):
         form.save()
 
         return redirect(
-            "tarefas:detalhar_tarefa",
+            "tarefas:detalhar_avaliacao",
             pk=avaliacao.pk,
         )
 
