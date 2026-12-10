@@ -15,8 +15,8 @@
 **Garantir que o aluno permaneça focado no ambiente da prova durante todo o período de realização.** 
 
 # 4. Funcionalidades
-**RF01– Permitir o cadastro e autenticação de usuários no sistema (Em processo)** 
-**RF02 – Permitir que professores criem, editem e excluam avaliações (Falta)** 
+**RF01– Permitir o cadastro e autenticação de usuários no sistema** 
+**RF02 – Permitir que professores criem, editem e excluam avaliações (Parcial)** 
 **RF03– Permitir o cadastro e gerenciamento de questões e respostas (Falta)** 
 **RF04 – Permitir que alunos realizem avaliações por meio do ambiente web (Falta)** 
 **RF05 – Permitir que professores atribuam, lancem e editem as notas dos alunos (Falta)** 
